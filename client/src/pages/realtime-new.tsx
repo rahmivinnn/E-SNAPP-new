@@ -1,0 +1,174 @@
+import { useState, useEffect } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import Header from "@/components/layout/header";
+import BottomNavigation from "@/components/layout/bottom-navigation";
+import houseImage from "@assets/Group 878_1754192928483.png";
+
+export default function RealtimePage() {
+  const [liveUsage, setLiveUsage] = useState(245);
+  const [animatedUsage, setAnimatedUsage] = useState(0);
+
+  useEffect(() => {
+    // Animate the number counting up
+    const duration = 2000;
+    const increment = liveUsage / (duration / 50);
+    let current = 0;
+    
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= liveUsage) {
+        setAnimatedUsage(liveUsage);
+        clearInterval(timer);
+      } else {
+        setAnimatedUsage(Math.floor(current));
+      }
+    }, 50);
+
+    return () => clearInterval(timer);
+  }, [liveUsage]);
+
+  useEffect(() => {
+    // Update live usage every 5 seconds
+    const interval = setInterval(() => {
+      setLiveUsage(prev => prev + Math.floor(Math.random() * 10) - 5);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
+      <Header />
+      
+      <div className="px-4 py-4 space-y-4 pb-20">
+        {/* Page Title */}
+        <h1 className="text-xl font-medium text-gray-800">Live Power Usage</h1>
+
+        {/* House Visualization */}
+        <Card className="bg-gradient-to-br from-cyan-50 to-blue-50 overflow-hidden">
+          <CardContent className="p-4">
+            <div className="relative">
+              {/* House Image */}
+              <img 
+                src={houseImage} 
+                alt="House" 
+                className="w-full h-48 object-cover rounded-lg"
+              />
+              
+              {/* Power Usage Bubbles */}
+              <div className="absolute top-4 left-8">
+                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+                  145W
+                </div>
+                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+              </div>
+              
+              <div className="absolute top-4 right-8">
+                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+                  44W
+                </div>
+                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+              </div>
+              
+              <div className="absolute top-16 left-4">
+                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+                  1.71 kW
+                </div>
+                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+              </div>
+              
+              <div className="absolute top-16 right-12">
+                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+                  123W
+                </div>
+                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+              </div>
+              
+              <div className="absolute bottom-8 right-6">
+                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+                  87W
+                </div>
+                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+              </div>
+
+              {/* EUR/W indicator in top right */}
+              <div className="absolute top-2 right-2 bg-primary text-white px-2 py-1 rounded-full text-xs">
+                <span className="font-medium">kWh</span>
+                <span className="ml-1">EUR W</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Live Usage */}
+        <Card className="bg-gradient-to-br from-cyan-50 to-blue-50">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-lg">⚡</span>
+              <h3 className="font-semibold text-gray-700">Live Usage</h3>
+            </div>
+            
+            <div className="flex items-end gap-4">
+              <div>
+                <div className="text-3xl font-bold text-gray-800">
+                  {animatedUsage} W
+                </div>
+                <div className="text-sm text-gray-600">Updated just now</div>
+              </div>
+              
+              {/* Mini Bar Chart */}
+              <div className="flex items-end gap-1 h-12 flex-1">
+                {[8, 12, 6, 15, 20, 18, 10, 25].map((height, index) => (
+                  <div
+                    key={index}
+                    className={`w-3 rounded-t transition-all duration-300 ${
+                      index === 7 
+                        ? 'bg-primary' 
+                        : 'bg-gray-300'
+                    }`}
+                    style={{ height: `${height * 2}px` }}
+                  />
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Compared to Previous */}
+        <div>
+          <h3 className="font-semibold text-gray-700 mb-3">Compared to Previous</h3>
+          <div className="grid grid-cols-2 gap-3">
+            <Card className="bg-white">
+              <CardContent className="p-4 text-center">
+                <h4 className="text-sm font-medium text-gray-600 mb-2">Active Power</h4>
+                <p className="text-2xl font-bold text-gray-800">245 W</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-white">
+              <CardContent className="p-4 text-center">
+                <h4 className="text-sm font-medium text-gray-600 mb-2">Reactive Power</h4>
+                <p className="text-2xl font-bold text-gray-800">246 VAR</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-white">
+              <CardContent className="p-4 text-center">
+                <h4 className="text-sm font-medium text-gray-600 mb-2">Voltage</h4>
+                <p className="text-2xl font-bold text-gray-800">220 V</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-white">
+              <CardContent className="p-4 text-center">
+                <h4 className="text-sm font-medium text-gray-600 mb-2">Power Factor</h4>
+                <p className="text-2xl font-bold text-gray-800">0.5</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+
+      <BottomNavigation />
+    </div>
+  );
+}

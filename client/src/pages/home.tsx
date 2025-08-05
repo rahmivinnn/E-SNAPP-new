@@ -33,7 +33,18 @@ export default function HomePage() {
     <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
       <Header />
       
-      <div className="px-2 space-y-2 pb-16">
+      <div className="px-4 py-4 space-y-4 pb-20">
+        {/* Greeting */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-xl font-medium text-gray-800">Hello, Inayat</h1>
+            <p className="text-sm text-gray-500">Today is Tuesday, 22 July</p>
+          </div>
+          <div className="flex items-center gap-1 bg-primary text-white px-2 py-1 rounded-full text-xs">
+            <span className="font-medium">kWh</span>
+            <span>EUR</span>
+          </div>
+        </div>
 
       {/* Greeting Section */}
       <div className={`mb-2 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
