@@ -41,7 +41,7 @@ export default function RealtimePage() {
       
       <div className="px-4 py-4 space-y-4 pb-20">
         {/* Page Title */}
-        <h1 className="text-xl font-medium text-gray-800">Live Power Usage</h1>
+        <h1 className="text-lg font-medium text-gray-800">Live Power Usage</h1>
 
         {/* House Visualization */}
         <Card className="bg-gradient-to-br from-cyan-50 to-blue-50 overflow-hidden">
@@ -55,44 +55,44 @@ export default function RealtimePage() {
               />
               
               {/* Power Usage Bubbles */}
-              <div className="absolute top-4 left-8">
-                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+              <div className="absolute top-6 left-8">
+                <div className="bg-teal-600 text-white px-2 py-1 rounded-full text-xs font-medium">
                   145W
                 </div>
-                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+                <div className="w-0.5 h-6 bg-gray-400 mx-auto opacity-70 mt-1"></div>
               </div>
               
-              <div className="absolute top-4 right-8">
-                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+              <div className="absolute top-6 right-16">
+                <div className="bg-teal-600 text-white px-2 py-1 rounded-full text-xs font-medium">
                   44W
                 </div>
-                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+                <div className="w-0.5 h-6 bg-gray-400 mx-auto opacity-70 mt-1"></div>
               </div>
               
-              <div className="absolute top-16 left-4">
-                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+              <div className="absolute top-20 left-4">
+                <div className="bg-teal-600 text-white px-2 py-1 rounded-full text-xs font-medium">
                   1.71 kW
                 </div>
-                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+                <div className="w-0.5 h-8 bg-gray-400 mx-auto opacity-70 mt-1"></div>
               </div>
               
-              <div className="absolute top-16 right-12">
-                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+              <div className="absolute top-20 right-8">
+                <div className="bg-teal-600 text-white px-2 py-1 rounded-full text-xs font-medium">
                   123W
                 </div>
-                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+                <div className="w-0.5 h-8 bg-gray-400 mx-auto opacity-70 mt-1"></div>
               </div>
               
-              <div className="absolute bottom-8 right-6">
-                <div className="bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">
+              <div className="absolute bottom-12 right-4">
+                <div className="bg-teal-600 text-white px-2 py-1 rounded-full text-xs font-medium">
                   87W
                 </div>
-                <div className="w-px h-6 bg-gray-400 mx-auto opacity-50"></div>
+                <div className="w-0.5 h-6 bg-gray-400 mx-auto opacity-70 mt-1"></div>
               </div>
 
               {/* EUR/W indicator in top right */}
-              <div className="absolute top-2 right-2 bg-primary text-white px-2 py-1 rounded-full text-xs">
-                <span className="font-medium">kWh</span>
+              <div className="absolute top-2 right-2 bg-teal-600 text-white px-2 py-1 rounded-full text-xs font-medium">
+                <span>kWh</span>
                 <span className="ml-1">EUR W</span>
               </div>
             </div>
@@ -109,23 +109,23 @@ export default function RealtimePage() {
             
             <div className="flex items-end gap-4">
               <div>
-                <div className="text-3xl font-bold text-gray-800">
-                  {animatedUsage} W
+                <div className="text-2xl font-bold text-gray-800">
+                  245 W
                 </div>
                 <div className="text-sm text-gray-600">Updated just now</div>
               </div>
               
               {/* Mini Bar Chart */}
-              <div className="flex items-end gap-1 h-12 flex-1">
-                {[8, 12, 6, 15, 20, 18, 10, 25].map((height, index) => (
+              <div className="flex items-end gap-1 h-10 flex-1">
+                {[20, 25, 15, 30, 35, 28, 20, 40].map((height, index) => (
                   <div
                     key={index}
-                    className={`w-3 rounded-t transition-all duration-300 ${
+                    className={`flex-1 rounded-t transition-all duration-300 ${
                       index === 7 
-                        ? 'bg-primary' 
-                        : 'bg-gray-300'
+                        ? 'bg-teal-600' 
+                        : 'bg-cyan-300'
                     }`}
-                    style={{ height: `${height * 2}px` }}
+                    style={{ height: `${height}%` }}
                   />
                 ))}
               </div>

@@ -24,11 +24,11 @@ export default function HomePage() {
         {/* Greeting */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-medium text-gray-800">Hello, Inayat</h1>
+            <h1 className="text-lg font-medium text-gray-800">Hello, Inayat</h1>
             <p className="text-sm text-gray-500">Today is Tuesday, 22 July</p>
           </div>
-          <div className="flex items-center gap-1 bg-primary text-white px-2 py-1 rounded-full text-xs">
-            <span className="font-medium">kWh</span>
+          <div className="flex items-center gap-1 bg-teal-600 text-white px-3 py-1.5 rounded-full text-xs font-medium">
+            <span>kWh</span>
             <span>EUR</span>
           </div>
         </div>
@@ -37,31 +37,31 @@ export default function HomePage() {
         <Card className="bg-gradient-to-br from-cyan-50 to-blue-50 shadow-sm">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
-                <span className="text-white text-xs">⟲</span>
+              <div className="w-5 h-5 text-teal-600">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 4l1.41 1.41L11 7.83V20h-2V7.83L6.59 5.41L12 4z"/>
+                  <path d="M19 12l-1.41-1.41L15.17 13H4v2h11.17l-2.41 2.41L19 12z"/>
+                </svg>
               </div>
               <h3 className="font-semibold text-gray-700">Current Billing Cycle</h3>
             </div>
             <div className="space-y-3">
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-600">01 Jul - 31 Aug 2025</span>
-                <span className="text-gray-600">45 Days Remaining</span>
+              <div className="flex justify-between items-center text-sm text-gray-600">
+                <span>01 Jul - 31 Aug 2025</span>
+                <span>45 Days Remaining</span>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="bg-primary text-white px-3 py-2 rounded-lg text-center">
-                  <div className="text-lg font-bold">{currentUsage}</div>
+              <div className="flex items-center gap-3">
+                <div className="bg-teal-600 text-white px-3 py-2 rounded-lg text-center">
+                  <div className="text-lg font-bold">109 kWh</div>
                   <div className="text-xs opacity-90">Current</div>
                 </div>
                 <div className="flex-1">
-                  <div className="w-full bg-gray-200 rounded-full h-3">
-                    <div 
-                      className="bg-primary h-3 rounded-full transition-all duration-1000"
-                      style={{ width: `${(currentUsage / 383) * 100}%` }}
-                    ></div>
+                  <div className="w-full bg-gray-300 rounded-full h-3">
+                    <div className="bg-teal-600 h-3 rounded-full" style={{ width: "28%" }}></div>
                   </div>
                 </div>
-                <div className="bg-gray-400 text-white px-3 py-2 rounded-lg text-center">
-                  <div className="text-lg font-bold">383</div>
+                <div className="bg-gray-500 text-white px-3 py-2 rounded-lg text-center">
+                  <div className="text-lg font-bold">383 kWh</div>
                   <div className="text-xs opacity-90">Target</div>
                 </div>
               </div>
@@ -74,7 +74,7 @@ export default function HomePage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Home className="h-5 w-5 text-primary" />
+                <Home className="h-5 w-5 text-gray-600" />
                 <h3 className="font-semibold text-gray-700">Home Performance</h3>
               </div>
               <span className="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">
@@ -90,20 +90,20 @@ export default function HomePage() {
               </div>
               <div className="grid grid-cols-3 gap-4">
                 <div className="text-center">
-                  <div className="w-12 h-16 bg-gray-400 rounded mx-auto mb-2"></div>
-                  <div className="text-sm font-medium">€71.00</div>
+                  <div className="w-12 h-16 bg-gray-500 rounded mx-auto mb-2"></div>
+                  <div className="text-sm font-medium text-gray-800">€71.00</div>
                   <div className="text-xs text-gray-500">Average</div>
                 </div>
                 <div className="text-center">
                   <div className="w-12 h-20 bg-orange-500 rounded mx-auto mb-2 relative">
                     <Home className="h-4 w-4 text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
                   </div>
-                  <div className="text-sm font-medium">€57.00</div>
+                  <div className="text-sm font-medium text-gray-800">€57.00</div>
                   <div className="text-xs text-gray-500">Yours</div>
                 </div>
                 <div className="text-center">
-                  <div className="w-12 h-16 bg-gray-400 rounded mx-auto mb-2"></div>
-                  <div className="text-sm font-medium">€47.00</div>
+                  <div className="w-12 h-16 bg-gray-500 rounded mx-auto mb-2"></div>
+                  <div className="text-sm font-medium text-gray-800">€47.00</div>
                   <div className="text-xs text-gray-500">Most Efficient</div>
                 </div>
               </div>
@@ -112,7 +112,7 @@ export default function HomePage() {
         </Card>
 
         {/* CO2 Emissions & Savings */}
-        <Card className="bg-primary text-white">
+        <Card className="bg-teal-600 text-white shadow-sm">
           <CardContent className="p-4">
             <h3 className="font-semibold mb-4 flex items-center gap-2">
               <Leaf className="h-5 w-5" />
@@ -142,45 +142,45 @@ export default function HomePage() {
             
             <div className="flex items-center gap-4 mb-4">
               {/* Donut Chart */}
-              <div className="relative w-24 h-24">
-                <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
+              <div className="relative w-20 h-20">
+                <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
                   {/* Orange - Kitchen */}
-                  <circle cx="50" cy="50" r="40" stroke="#FF6B35" strokeWidth="8" fill="none" 
-                    strokeDasharray="60 340" strokeDashoffset="0" />
+                  <circle cx="50" cy="50" r="35" stroke="#FF6B35" strokeWidth="10" fill="none" 
+                    strokeDasharray="55 245" strokeDashoffset="0" />
                   {/* Blue - Heating */}
-                  <circle cx="50" cy="50" r="40" stroke="#4A90E2" strokeWidth="8" fill="none" 
-                    strokeDasharray="50 350" strokeDashoffset="-60" />
+                  <circle cx="50" cy="50" r="35" stroke="#4A90E2" strokeWidth="10" fill="none" 
+                    strokeDasharray="45 255" strokeDashoffset="-55" />
                   {/* Green - Lighting */}
-                  <circle cx="50" cy="50" r="40" stroke="#7ED321" strokeWidth="8" fill="none" 
-                    strokeDasharray="35 365" strokeDashoffset="-110" />
+                  <circle cx="50" cy="50" r="35" stroke="#7ED321" strokeWidth="10" fill="none" 
+                    strokeDasharray="30 270" strokeDashoffset="-100" />
                   {/* Gray - Other */}
-                  <circle cx="50" cy="50" r="40" stroke="#9B9B9B" strokeWidth="8" fill="none" 
-                    strokeDasharray="25 375" strokeDashoffset="-145" />
+                  <circle cx="50" cy="50" r="35" stroke="#9B9B9B" strokeWidth="10" fill="none" 
+                    strokeDasharray="20 280" strokeDashoffset="-130" />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <div className="text-lg font-bold">109kWh</div>
+                    <div className="text-sm font-bold">109kWh</div>
                   </div>
                 </div>
               </div>
               
               {/* Legend */}
-              <div className="space-y-2 flex-1">
+              <div className="space-y-1 flex-1 text-sm">
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
-                  <span className="text-sm">Kitchen 46.8 kWh</span>
+                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                  <span>Kitchen 46.8 kWh</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                  <span className="text-sm">Heating 31.2 kWh</span>
+                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                  <span>Heating 31.2 kWh</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Lighting 20.5 kWh</span>
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span>Lighting 20.5 kWh</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
-                  <span className="text-sm">Other 10.8 kWh</span>
+                  <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+                  <span>Other 10.8 kWh</span>
                 </div>
               </div>
             </div>
@@ -188,17 +188,17 @@ export default function HomePage() {
         </Card>
 
         {/* Smart Suggestions */}
-        <Card className="bg-gradient-to-br from-teal-50 to-green-50">
+        <Card className="bg-teal-100 shadow-sm">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
-              <Lightbulb className="h-5 w-5 text-teal-600" />
+              <Lightbulb className="h-5 w-5 text-gray-600" />
               <h3 className="font-semibold text-gray-700">Smart Suggestions</h3>
             </div>
             <p className="text-sm text-gray-700 mb-3">
               Tip: "Try reducing dryer use during peak hours."
             </p>
             <Link href="/tips">
-              <Button variant="ghost" className="text-teal-700 hover:text-teal-800 p-0 h-auto text-sm">
+              <Button variant="ghost" className="text-gray-700 hover:text-gray-800 p-0 h-auto text-sm underline">
                 See All Tips
               </Button>
             </Link>

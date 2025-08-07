@@ -10,7 +10,7 @@ export default function EconomicsPage() {
       
       <div className="px-4 py-4 space-y-4 pb-20">
         {/* Page Title */}
-        <h1 className="text-xl font-medium text-gray-800">Economics</h1>
+        <h1 className="text-lg font-medium text-gray-800">Economics</h1>
 
         {/* Current Month Overview */}
         <Card className="bg-gradient-to-br from-green-50 to-emerald-50">
@@ -100,8 +100,8 @@ export default function EconomicsPage() {
                       <div 
                         className={`w-full rounded-t transition-all duration-300 ${
                           item.isHighlighted 
-                            ? 'bg-primary' 
-                            : 'bg-gray-300'
+                            ? 'bg-teal-600' 
+                            : 'bg-cyan-300'
                         }`}
                         style={{ height: `${height}%` }}
                       />

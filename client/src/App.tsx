@@ -90,10 +90,10 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <div className="min-h-screen bg-background">
-          <div className={hasCompletedSetup ? "pb-20" : ""}>
+          <div className="pb-20">
             <Router />
           </div>
-          {hasCompletedSetup && <BottomNavigation />}
+          <BottomNavigation />
           
           {/* Modals */}
           <NotificationModal 

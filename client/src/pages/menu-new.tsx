@@ -10,11 +10,11 @@ export default function MenuPage() {
       
       <div className="px-4 py-4 space-y-4 pb-20">
         {/* Profile Section */}
-        <Card className="bg-primary text-white">
+        <Card className="bg-teal-600 text-white shadow-sm">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-                <User className="h-6 w-6 text-primary" />
+                <User className="h-6 w-6 text-teal-600" />
               </div>
               <div className="flex-1">
                 <h3 className="font-semibold">Inayat Ali</h3>

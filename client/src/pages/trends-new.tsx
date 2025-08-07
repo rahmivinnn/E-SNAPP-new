@@ -26,9 +26,9 @@ export default function TrendsPage() {
       <div className="px-4 py-4 space-y-4 pb-20">
         {/* Page Title with EUR indicator */}
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-medium text-gray-800">Energy Consumption</h1>
-          <div className="flex items-center gap-1 bg-primary text-white px-2 py-1 rounded-full text-xs">
-            <span className="font-medium">kWh</span>
+          <h1 className="text-lg font-medium text-gray-800">Energy Consumption</h1>
+          <div className="flex items-center gap-1 bg-teal-600 text-white px-3 py-1.5 rounded-full text-xs font-medium">
+            <span>kWh</span>
             <span>EUR</span>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function TrendsPage() {
                         <div 
                           className={`w-full rounded-full transition-all duration-300 ${
                             isHighlighted 
-                              ? 'bg-primary' 
+                              ? 'bg-teal-600' 
                               : 'bg-cyan-300'
                           }`}
                           style={{ height: `${height}%` }}
@@ -118,7 +118,7 @@ export default function TrendsPage() {
         </Card>
 
         {/* CO2 Emissions & Savings */}
-        <Card className="bg-primary text-white">
+        <Card className="bg-teal-600 text-white shadow-sm">
           <CardContent className="p-4">
             <h3 className="font-semibold mb-4 flex items-center gap-2">
               <Leaf className="h-5 w-5" />
