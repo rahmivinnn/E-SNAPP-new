@@ -2,8 +2,41 @@ import { Card, CardContent } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, DollarSign, Calendar } from "lucide-react";
 import Header from "@/components/layout/header";
 import BottomNavigation from "@/components/layout/bottom-navigation";
+import { useQuery } from "@tanstack/react-query";
+
+interface EconomicsData {
+  currentBill: number;
+  usage: number;
+  costBreakdown: {
+    energyUsage: number;
+    networkCosts: number;
+    taxesFees: number;
+    total: number;
+  };
+  savingsTips: Array<{
+    tip: string;
+    savings: string;
+  }>;
+  paymentHistory: Array<{
+    month: string;
+    amount: number;
+    date: string;
+  }>;
+}
 
 export default function EconomicsPage() {
+  const { data: economicsData, isLoading } = useQuery<EconomicsData>({
+    queryKey: ['/api/economics'],
+    refetchInterval: 30000 // Update setiap 30 detik
+  });
+
+  if (isLoading) {
+    return (
+      <div className="max-w-md mx-auto bg-gray-50 min-h-screen flex items-center justify-center">
+        <div className="text-center">Loading...</div>
+      </div>
+    );
+  }
   return (
     <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
       <Header />
@@ -25,7 +58,9 @@ export default function EconomicsPage() {
             
             <div className="grid grid-cols-2 gap-4">
               <div className="text-center">
-                <div className="text-2xl font-bold text-gray-800">€57.00</div>
+                <div className="text-2xl font-bold text-gray-800">
+                  €{economicsData?.currentBill?.toFixed(2) || "57.00"}
+                </div>
                 <div className="text-sm text-gray-600">Current Bill</div>
                 <div className="flex items-center justify-center gap-1 mt-1">
                   <TrendingDown className="h-3 w-3 text-green-600" />
@@ -34,7 +69,9 @@ export default function EconomicsPage() {
               </div>
               
               <div className="text-center">
-                <div className="text-2xl font-bold text-gray-800">109 kWh</div>
+                <div className="text-2xl font-bold text-gray-800">
+                  {economicsData?.usage || 109} kWh
+                </div>
                 <div className="text-sm text-gray-600">Usage</div>
                 <div className="flex items-center justify-center gap-1 mt-1">
                   <TrendingUp className="h-3 w-3 text-orange-600" />

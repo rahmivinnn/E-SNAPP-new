@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { WebSocketServer } from "ws";
 import { storage } from "./storage";
 import { insertEnergyDataSchema, insertNotificationSchema } from "@shared/schema";
+import { setupApiRoutes } from "./api-routes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -12,6 +13,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     server: httpServer,
     path: '/energy-ws' // Use a specific path to avoid conflicts with Vite HMR
   });
+
+  // Setup API routes dengan WebSocket
+  setupApiRoutes(app, wss);
   
   // Simulate real-time energy data updates
   setInterval(() => {

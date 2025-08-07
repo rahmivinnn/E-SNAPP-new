@@ -2,8 +2,19 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ChevronRight, User, Home, MapPin, Smartphone, Settings, Bell, Globe, HelpCircle, HeadphonesIcon, FileText, Shield } from "lucide-react";
 import Header from "@/components/layout/header";
 import BottomNavigation from "@/components/layout/bottom-navigation";
+import { useQuery } from "@tanstack/react-query";
+
+interface UserData {
+  name: string;
+  email: string;
+  greeting: string;
+}
 
 export default function MenuPage() {
+  const { data: userData } = useQuery<UserData>({
+    queryKey: ['/api/user'],
+    refetchInterval: 60000
+  });
   return (
     <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
       <Header />
@@ -17,8 +28,8 @@ export default function MenuPage() {
                 <User className="h-6 w-6 text-teal-600" />
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold">Inayat Ali</h3>
-                <p className="text-sm opacity-90">inayatalikatif@Gmail.com</p>
+                <h3 className="font-semibold">{userData?.name || "Inayat Ali"}</h3>
+                <p className="text-sm opacity-90">{userData?.email || "inayatalikatif@Gmail.com"}</p>
               </div>
               <ChevronRight className="h-5 w-5" />
             </div>

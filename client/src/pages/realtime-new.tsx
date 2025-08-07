@@ -3,9 +3,30 @@ import { Card, CardContent } from "@/components/ui/card";
 import Header from "@/components/layout/header";
 import BottomNavigation from "@/components/layout/bottom-navigation";
 import houseImage from "@assets/Group 878_1754192928483.png";
+import { useQuery } from "@tanstack/react-query";
+
+interface RealtimeData {
+  liveUsage: number;
+  realTimePower: {
+    active: number;
+    reactive: number;
+    voltage: number;
+    powerFactor: number;
+  };
+  powerBubbles: Array<{
+    label: string;
+    position: { top?: string; bottom?: string; left?: string; right?: string };
+  }>;
+}
 
 export default function RealtimePage() {
   const [liveUsage, setLiveUsage] = useState(245);
+  
+  // Fetch realtime data dari API
+  const { data: realtimeData, isLoading } = useQuery<RealtimeData>({
+    queryKey: ['/api/realtime'],
+    refetchInterval: 3000 // Update setiap 3 detik
+  });
   const [animatedUsage, setAnimatedUsage] = useState(0);
 
   useEffect(() => {
@@ -28,11 +49,32 @@ export default function RealtimePage() {
   }, [liveUsage]);
 
   useEffect(() => {
-    // Update live usage every 5 seconds
-    const interval = setInterval(() => {
-      setLiveUsage(prev => prev + Math.floor(Math.random() * 10) - 5);
-    }, 5000);
-    return () => clearInterval(interval);
+    // WebSocket untuk real-time updates
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const wsUrl = `${protocol}//${window.location.host}/energy-ws`;
+    
+    try {
+      const socket = new WebSocket(wsUrl);
+      
+      socket.onopen = () => {
+        console.log('Realtime WebSocket connected');
+      };
+      
+      socket.onmessage = (event) => {
+        const message = JSON.parse(event.data);
+        if (message.type === 'realtime-update') {
+          setLiveUsage(Math.floor(message.data.liveUsage));
+        }
+      };
+      
+      socket.onerror = () => {
+        console.log('WebSocket connection failed, using API polling');
+      };
+      
+      return () => socket.close();
+    } catch (error) {
+      console.log('WebSocket connection not available, using API polling');
+    }
   }, []);
 
   return (
