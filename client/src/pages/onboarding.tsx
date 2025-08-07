@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import houseImage from "@assets/Rectangle 95 (1)_1754180967613.png";
-import womanGreenRoomImage from "@assets/Rectangle 95 (2)_1754186055312.png";
-import manWindTurbineImage from "@assets/Rectangle 95 (3)_1754185374000.png";
+import womanGreenRoomImage from "@assets/Rectangle 95 (2)_1754181269813.png";
+import manWindTurbineImage from "@assets/Rectangle 95 (3)_1754181269812.png";
 
 const onboardingData = [
   {
@@ -15,14 +15,14 @@ const onboardingData = [
   },
   {
     id: 2,
-    title: "Track Live Consumption",
+    title: "Smart Energy Control",
     description: "Lorem Ipsum Dolor Sit Amet Consectetur. Quis Tortor Risus Lacus.",
     image: womanGreenRoomImage,
     bgColor: "bg-gradient-to-br from-green-400 to-green-600"
   },
   {
     id: 3,
-    title: "Track Live Consumption",
+    title: "Sustainable Future",
     description: "Lorem Ipsum Dolor Sit Amet Consectetur. Quis Tortor Risus Lacus.",
     image: manWindTurbineImage,
     bgColor: "bg-gradient-to-br from-gray-400 to-gray-600"
