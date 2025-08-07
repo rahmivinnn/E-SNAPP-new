@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Home, Leaf, Lightbulb } from "lucide-react";
+import { Home, Leaf, Lightbulb, Zap, MoreHorizontal } from "lucide-react";
 import Header from "@/components/layout/header";
 import BottomNavigation from "@/components/layout/bottom-navigation";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
+import { useDeviceControl } from "@/hooks/useDeviceControl";
 
 interface HomeData {
   user: {
@@ -32,10 +33,17 @@ interface HomeData {
     other: number;
     total: number;
   };
+  devicePerformance: {
+    livingRoom: number;
+    kitchen: number;
+    bedroom: number;
+    bathroom: number;
+  };
 }
 
 export default function HomePage() {
   const [currentUsage, setCurrentUsage] = useState(109);
+  const { toggleDevice } = useDeviceControl();
   
   // Fetch home data dari API
   const { data: homeData, isLoading } = useQuery<HomeData>({
@@ -272,21 +280,84 @@ export default function HomePage() {
           </CardContent>
         </Card>
 
+        {/* Device Performance Cards */}
+        <div className="grid grid-cols-2 gap-3 mb-6">
+          <Card 
+            className="bg-gradient-to-br from-green-500 to-green-600 text-white cursor-pointer hover:from-green-600 hover:to-green-700 transition-all duration-200 transform hover:scale-105 active:scale-95"
+            onClick={() => toggleDevice.mutate("livingRoom")}
+          >
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-sm font-semibold">Living Room</h3>
+                <MoreHorizontal className="h-4 w-4 hover:scale-110 transition-transform" />
+              </div>
+              <div className="flex items-center gap-2">
+                <Zap className={`h-4 w-4 ${(homeData?.devicePerformance?.livingRoom || 0) > 0 ? 'animate-pulse text-yellow-300' : ''}`} />
+                <span className="text-lg font-bold">{homeData?.devicePerformance?.livingRoom?.toFixed(1) || '2.1'}kW</span>
+              </div>
+              <p className="text-xs opacity-90 mt-1">
+                {(homeData?.devicePerformance?.livingRoom || 0) > 1.5 ? 'High' : (homeData?.devicePerformance?.livingRoom || 0) > 0 ? 'Normal' : 'Off'}
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="bg-gradient-to-br from-blue-500 to-blue-600 text-white cursor-pointer hover:from-blue-600 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 active:scale-95"
+            onClick={() => toggleDevice.mutate("kitchen")}
+          >
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-sm font-semibold">Kitchen</h3>
+                <MoreHorizontal className="h-4 w-4 hover:scale-110 transition-transform" />
+              </div>
+              <div className="flex items-center gap-2">
+                <Zap className={`h-4 w-4 ${(homeData?.devicePerformance?.kitchen || 0) > 0 ? 'animate-pulse text-yellow-300' : ''}`} />
+                <span className="text-lg font-bold">{homeData?.devicePerformance?.kitchen?.toFixed(1) || '1.8'}kW</span>
+              </div>
+              <p className="text-xs opacity-90 mt-1">
+                {(homeData?.devicePerformance?.kitchen || 0) > 1.5 ? 'High' : (homeData?.devicePerformance?.kitchen || 0) > 0 ? 'Normal' : 'Off'}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Smart Suggestions */}
-        <Card className="bg-teal-100 shadow-sm">
+        <Card 
+          className="bg-teal-100 shadow-sm cursor-pointer hover:bg-teal-200 transition-all duration-200 transform hover:scale-105 active:scale-95"
+          onClick={() => {
+            // Apply smart suggestion with backend call
+            fetch('/api/suggestions/apply', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ suggestionId: 'reduce-dryer-usage' })
+            })
+            .then(res => res.json())
+            .then(data => {
+              console.log('Suggestion applied:', data);
+              // Force refetch home data to show updated values
+              window.location.reload();
+            })
+            .catch(err => console.log('Suggestion error:', err));
+          }}
+        >
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
-              <Lightbulb className="h-5 w-5 text-gray-600" />
+              <Lightbulb className="h-5 w-5 text-teal-600 animate-pulse" />
               <h3 className="font-semibold text-gray-700">Smart Suggestions</h3>
             </div>
             <p className="text-sm text-gray-700 mb-3">
               Tip: "Try reducing dryer use during peak hours."
             </p>
-            <Link href="/tips">
-              <Button variant="ghost" className="text-gray-700 hover:text-gray-800 p-0 h-auto text-sm underline">
-                See All Tips
+            <div className="flex items-center gap-2">
+              <Button 
+                variant="outline" 
+                size="sm"
+                className="bg-teal-600 text-white hover:bg-teal-700 border-teal-600 hover:border-teal-700 transition-all duration-200 active:scale-95"
+              >
+                Apply Tip
               </Button>
-            </Link>
+              <span className="text-xs text-gray-600">Save €12/month</span>
+            </div>
           </CardContent>
         </Card>
       </div>

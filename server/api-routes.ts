@@ -68,6 +68,12 @@ let energyData = {
       { month: "April 2025", amount: 38.00, date: "May 2, 2025" }
     ]
   },
+  devicePerformance: {
+    livingRoom: 2.1,
+    kitchen: 1.8,
+    bedroom: 1.2,
+    bathroom: 0.8
+  },
   user: {
     name: "Inayat Ali",
     email: "inayatalikatif@Gmail.com",
@@ -80,12 +86,51 @@ export function setupApiRoutes(app: Express, wss?: WebSocketServer) {
   
   // Home data
   app.get("/api/home", (req, res) => {
+    // Simulate realtime data variation
+    energyData.currentUsage = 109 + Math.floor(Math.random() * 20) - 10;
+    energyData.billingCycle.current = energyData.currentUsage;
+    
     res.json({
       user: energyData.user,
       billingCycle: energyData.billingCycle,
       homePerformance: energyData.homePerformance,
       co2Data: energyData.co2Data,
-      categoryUsage: energyData.categoryUsage
+      categoryUsage: energyData.categoryUsage,
+      devicePerformance: energyData.devicePerformance
+    });
+  });
+
+  // Device control endpoints
+  app.post("/api/device/:deviceId/toggle", (req, res) => {
+    const { deviceId } = req.params;
+    console.log(`Toggling device: ${deviceId}`);
+    
+    const devices = energyData.devicePerformance as any;
+    if (devices[deviceId] !== undefined) {
+      devices[deviceId] = devices[deviceId] > 0 
+        ? 0 
+        : Math.random() * 3;
+    }
+    
+    res.json({ 
+      success: true, 
+      device: deviceId, 
+      newValue: devices[deviceId] || 0 
+    });
+  });
+
+  // Smart suggestions
+  app.post("/api/suggestions/apply", (req, res) => {
+    const { suggestionId } = req.body;
+    console.log(`Applying suggestion: ${suggestionId}`);
+    
+    energyData.currentUsage = Math.max(80, energyData.currentUsage - Math.random() * 20);
+    energyData.billingCycle.current = energyData.currentUsage;
+    
+    res.json({ 
+      success: true, 
+      message: "Suggestion applied successfully!",
+      newUsage: energyData.currentUsage
     });
   });
 
