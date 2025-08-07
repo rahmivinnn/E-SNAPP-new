@@ -86,14 +86,19 @@ function App() {
     setActiveModals(prev => ({ ...prev, [modalName]: false }));
   };
 
+  const shouldShowBottomNav = () => {
+    const pagesWithoutNav = ['/splash', '/onboarding', '/login', '/signup', '/forgot-password', '/setup-wizard'];
+    return !pagesWithoutNav.includes(location);
+  };
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <div className="min-h-screen bg-background">
-          <div className="pb-20">
+          <div className={shouldShowBottomNav() ? "pb-20" : ""}>
             <Router />
           </div>
-          <BottomNavigation />
+          {shouldShowBottomNav() && <BottomNavigation />}
           
           {/* Modals */}
           <NotificationModal 

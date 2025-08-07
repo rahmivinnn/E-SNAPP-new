@@ -14,10 +14,10 @@ export default function SplashPage() {
       setLogoVisible(true);
     }, 300);
 
-    // Navigate after splash (langsung ke home)
+    // Navigate after splash (ke onboarding dulu)
     const navTimer = setTimeout(() => {
       sessionStorage.setItem('splashShown', 'true');
-      setLocation("/home");
+      setLocation("/onboarding");
     }, 2500);
 
     return () => {
