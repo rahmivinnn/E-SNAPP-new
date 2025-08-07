@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Button } from "./button";
 import { cn } from "@/lib/utils";
 
@@ -6,7 +6,7 @@ interface InteractiveButtonProps {
   children: ReactNode;
   onClick?: () => void;
   variant?: "default" | "secondary" | "outline";
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "lg" | "default";
   className?: string;
   disabled?: boolean;
 }
@@ -15,7 +15,7 @@ export function InteractiveButton({
   children,
   onClick,
   variant = "default",
-  size = "md",
+  size = "default",
   className,
   disabled = false
 }: InteractiveButtonProps) {

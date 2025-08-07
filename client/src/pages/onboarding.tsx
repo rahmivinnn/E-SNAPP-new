@@ -1,29 +1,31 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, ChevronLeft } from "lucide-react";
-import onboarding1 from "@assets/On boarding (1)_1754180560406.png";
-import onboarding2 from "@assets/On boarding 2_1754180560406.png";
-import onboarding3 from "@assets/On boarding 3_1754180560405.png";
+import houseImage from "@assets/Rectangle 95 (1)_1754180967613.png";
+import womanGreenRoomImage from "@assets/Rectangle 95 (2)_1754186055312.png";
+import manWindTurbineImage from "@assets/Rectangle 95 (3)_1754185374000.png";
 
 const onboardingData = [
   {
     id: 1,
-    title: "Monitor Your Energy",
-    description: "Track real-time energy consumption and get insights into your usage patterns.",
-    image: onboarding1
+    title: "Track Live Consumption",
+    description: "Lorem Ipsum Dolor Sit Amet Consectetur. Quis Tortor Risus Lacus.",
+    image: houseImage,
+    bgColor: "bg-gradient-to-br from-blue-400 to-blue-600"
   },
   {
     id: 2,
-    title: "Save Money",
-    description: "Get personalized recommendations to reduce your energy bills and save costs.",
-    image: onboarding2
+    title: "Track Live Consumption",
+    description: "Lorem Ipsum Dolor Sit Amet Consectetur. Quis Tortor Risus Lacus.",
+    image: womanGreenRoomImage,
+    bgColor: "bg-gradient-to-br from-green-400 to-green-600"
   },
   {
     id: 3,
-    title: "Go Green",
-    description: "Reduce your carbon footprint and contribute to a sustainable future.",
-    image: onboarding3
+    title: "Track Live Consumption",
+    description: "Lorem Ipsum Dolor Sit Amet Consectetur. Quis Tortor Risus Lacus.",
+    image: manWindTurbineImage,
+    bgColor: "bg-gradient-to-br from-gray-400 to-gray-600"
   }
 ];
 
@@ -37,92 +39,107 @@ export default function OnboardingPage() {
   }, []);
 
   const nextStep = () => {
-    if (currentStep < onboardingData.length - 1) {
-      setCurrentStep(prev => prev + 1);
-    } else {
-      // Finish onboarding, go to home
-      setLocation("/home");
-    }
+    setIsVisible(false);
+    setTimeout(() => {
+      if (currentStep < onboardingData.length - 1) {
+        setCurrentStep(prev => prev + 1);
+        setIsVisible(true);
+      } else {
+        localStorage.setItem('onboardingCompleted', 'true');
+        setLocation("/home");
+      }
+    }, 300);
   };
 
   const prevStep = () => {
     if (currentStep > 0) {
-      setCurrentStep(prev => prev - 1);
+      setIsVisible(false);
+      setTimeout(() => {
+        setCurrentStep(prev => prev - 1);
+        setIsVisible(true);
+      }, 300);
     }
   };
 
   const skipOnboarding = () => {
+    localStorage.setItem('onboardingCompleted', 'true');
     setLocation("/home");
   };
 
   const currentData = onboardingData[currentStep];
 
   return (
-    <div className="max-w-md mx-auto bg-white min-h-screen flex flex-col">
+    <div className="h-screen bg-white w-full max-w-sm mx-auto flex flex-col overflow-hidden">
       {/* Skip button */}
       <div className="flex justify-end p-4">
         <Button 
           variant="ghost" 
           onClick={skipOnboarding}
-          className="text-gray-500 hover:text-gray-700"
+          className="text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-all duration-200 active:scale-95"
         >
           Skip
         </Button>
       </div>
 
-      {/* Content */}
-      <div className={`flex-1 flex flex-col items-center justify-center px-6 transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-        {/* Image */}
-        <div className="mb-8 transition-all duration-700 transform">
+      {/* Image Section - optimal untuk mobile */}
+      <div className="flex-1 flex items-center justify-center px-4 py-8 bg-white">
+        <div className={`transform transition-all duration-700 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
           <img 
-            src={currentData.image} 
+            src={`${currentData.image}?v=20250803`}
             alt={currentData.title}
-            className="w-64 h-64 object-contain"
+            className="w-full h-auto max-w-80 max-h-64 object-contain rounded-2xl"
           />
         </div>
+      </div>
 
-        {/* Text content */}
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">
+      {/* Content Section - compact untuk mobile */}
+      <div className="bg-white px-6 pb-6 pt-2 flex flex-col justify-end">
+        <div className={`transform transition-all duration-500 delay-200 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'} mb-6`}>
+          <h2 className="text-xl font-bold text-gray-900 mb-3 text-center">
             {currentData.title}
-          </h1>
-          <p className="text-gray-600 text-base leading-relaxed">
+          </h2>
+          <p className="text-gray-600 text-center leading-relaxed">
             {currentData.description}
           </p>
         </div>
 
         {/* Progress indicators */}
-        <div className="flex space-x-2 mb-8">
+        <div className="flex justify-center space-x-2 mb-6">
           {onboardingData.map((_, index) => (
-            <div
+            <button
               key={index}
-              className={`h-2 w-8 rounded-full transition-all duration-300 ${
-                index === currentStep ? 'bg-teal-600' : 'bg-gray-300'
+              onClick={() => {
+                setIsVisible(false);
+                setTimeout(() => {
+                  setCurrentStep(index);
+                  setIsVisible(true);
+                }, 300);
+              }}
+              className={`h-2 w-8 rounded-full transition-all duration-300 hover:scale-110 ${
+                index === currentStep ? 'bg-teal-600' : 'bg-gray-300 hover:bg-gray-400'
               }`}
             />
           ))}
         </div>
-      </div>
 
-      {/* Navigation */}
-      <div className="flex items-center justify-between p-6">
-        <Button 
-          variant="ghost" 
-          onClick={prevStep}
-          disabled={currentStep === 0}
-          className="flex items-center gap-2 disabled:opacity-50"
-        >
-          <ChevronLeft className="h-4 w-4" />
-          Back
-        </Button>
+        {/* Navigation buttons */}
+        <div className="flex items-center justify-between">
+          <Button 
+            variant="outline" 
+            onClick={prevStep}
+            disabled={currentStep === 0}
+            className="flex items-center gap-2 disabled:opacity-50 hover:bg-gray-50 transition-all duration-200 active:scale-95"
+          >
+            ← Back
+          </Button>
 
-        <Button 
-          onClick={nextStep}
-          className="bg-teal-600 hover:bg-teal-700 text-white flex items-center gap-2 px-6"
-        >
-          {currentStep === onboardingData.length - 1 ? 'Get Started' : 'Next'}
-          <ChevronRight className="h-4 w-4" />
-        </Button>
+          <Button 
+            onClick={nextStep}
+            className="bg-teal-600 hover:bg-teal-700 text-white flex items-center gap-2 px-6 transition-all duration-200 active:scale-95 hover:scale-105"
+          >
+            {currentStep === onboardingData.length - 1 ? 'Get Started' : 'Next →'}
+          </Button>
+        </div>
       </div>
     </div>
   );
