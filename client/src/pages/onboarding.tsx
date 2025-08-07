@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import houseImage from "@assets/Rectangle 95 (1)_1754180967613.png";
-import womanGreenRoomImage from "@assets/Rectangle 95 (2)_1754181269813.png";
-import manWindTurbineImage from "@assets/Rectangle 95 (3)_1754181269812.png";
+import womanGreenRoomImage from "@assets/Rectangle 95 (2)_1754185374001.png";
+import manWindTurbineImage from "@assets/Rectangle 95 (3)_1754185374000.png";
 
 const onboardingData = [
   {
@@ -85,9 +85,9 @@ export default function OnboardingPage() {
       <div className="flex-1 flex items-center justify-center px-4 py-8 bg-white">
         <div className={`transform transition-all duration-700 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
           <img 
-            src={`${currentData.image}?v=20250803`}
+            src={currentData.image}
             alt={currentData.title}
-            className="w-full h-auto max-w-80 max-h-64 object-contain rounded-2xl"
+            className="w-full h-auto max-w-80 max-h-64 object-contain rounded-2xl shadow-lg"
           />
         </div>
       </div>
