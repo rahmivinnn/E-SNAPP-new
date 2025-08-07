@@ -46,7 +46,7 @@ export default function OnboardingPage() {
         setIsVisible(true);
       } else {
         localStorage.setItem('onboardingCompleted', 'true');
-        setLocation("/home");
+        setLocation("/login");
       }
     }, 300);
   };
@@ -63,7 +63,7 @@ export default function OnboardingPage() {
 
   const skipOnboarding = () => {
     localStorage.setItem('onboardingCompleted', 'true');
-    setLocation("/home");
+    setLocation("/login");
   };
 
   const currentData = onboardingData[currentStep];
