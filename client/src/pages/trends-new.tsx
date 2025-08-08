@@ -48,12 +48,25 @@ export default function TrendsPage() {
                   key={id}
                   variant="ghost"
                   size="sm"
-                  className={`whitespace-nowrap rounded-full transition-all duration-200 px-3 py-1 text-xs ${
+                  className={`whitespace-nowrap rounded-full transition-all duration-200 px-3 py-1 text-xs transform hover:scale-105 active:scale-95 ${
                     selectedPeriod === id 
                       ? "bg-white text-gray-800 shadow-sm font-medium" 
                       : "text-gray-600 hover:text-gray-800"
                   }`}
-                  onClick={() => setSelectedPeriod(id as Period)}
+                  onClick={async () => {
+                    setSelectedPeriod(id as Period);
+                    try {
+                      const response = await fetch('/api/trends/period', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ period: id })
+                      });
+                      const data = await response.json();
+                      console.log('Period changed:', data);
+                    } catch (error) {
+                      console.error('Period change error:', error);
+                    }
+                  }}
                 >
                   {label}
                 </Button>

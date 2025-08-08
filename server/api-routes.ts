@@ -199,6 +199,98 @@ export function setupApiRoutes(app: Express, wss?: WebSocketServer) {
     ]);
   });
 
+  // Menu actions
+  app.post("/api/menu/profile", (req, res) => {
+    console.log("Profile clicked");
+    res.json({ success: true, message: "Profile opened" });
+  });
+
+  app.post("/api/menu/homes", (req, res) => {
+    console.log("Manage homes clicked");
+    res.json({ 
+      success: true, 
+      homes: [
+        { id: 1, name: "Main House", devices: 8, status: "active" },
+        { id: 2, name: "Cottage", devices: 3, status: "inactive" }
+      ]
+    });
+  });
+
+  app.post("/api/menu/add-location", (req, res) => {
+    const { name, address } = req.body;
+    console.log(`Adding location: ${name} at ${address}`);
+    res.json({ success: true, message: "Location added successfully" });
+  });
+
+  app.post("/api/menu/manage-devices", (req, res) => {
+    console.log("Manage devices clicked");
+    res.json({ 
+      success: true, 
+      devices: Object.keys(energyData.devicePerformance).map(key => ({
+        id: key,
+        name: key.charAt(0).toUpperCase() + key.slice(1),
+        power: energyData.devicePerformance[key as keyof typeof energyData.devicePerformance],
+        status: energyData.devicePerformance[key as keyof typeof energyData.devicePerformance] > 0 ? 'active' : 'inactive'
+      }))
+    });
+  });
+
+  app.post("/api/menu/settings", (req, res) => {
+    console.log("Settings clicked");
+    res.json({ success: true, message: "Settings opened" });
+  });
+
+  app.post("/api/menu/notifications", (req, res) => {
+    console.log("Notifications clicked");
+    res.json({ success: true, message: "Notifications opened" });
+  });
+
+  app.post("/api/menu/help", (req, res) => {
+    console.log("Help clicked");
+    res.json({ success: true, message: "Help center opened" });
+  });
+
+  app.post("/api/menu/support", (req, res) => {
+    console.log("Contact support clicked");
+    res.json({ success: true, message: "Support ticket created" });
+  });
+
+  // Trends period change
+  app.post("/api/trends/period", (req, res) => {
+    const { period } = req.body;
+    console.log(`Trends period changed to: ${period}`);
+    
+    const trendData = {
+      day: { data: [2.1, 3.2, 1.8, 4.1, 2.9, 3.5, 2.7], labels: ["6AM", "9AM", "12PM", "3PM", "6PM", "9PM", "12AM"] },
+      week: { data: [14.2, 22.1, 18.7, 25.3, 20.8, 12.4, 16.9], labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
+      month: { data: [320, 280, 310, 290, 340, 300, 330, 280, 310, 290, 320, 280], labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
+      year: { data: [3200, 2800, 3100, 2900], labels: ["2021", "2022", "2023", "2024"] },
+      billing: { data: [109, 98, 87, 76, 65, 54, 43, 32, 21, 10], labels: ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5", "Week 6", "Week 7", "Week 8", "Week 9", "Week 10"] }
+    };
+
+    res.json({ 
+      success: true, 
+      period, 
+      chartData: trendData[period as keyof typeof trendData] || trendData.week 
+    });
+  });
+
+  // Realtime actions
+  app.post("/api/realtime/refresh", (req, res) => {
+    console.log("Realtime data refresh clicked");
+    energyData.liveUsage = 245 + Math.floor(Math.random() * 30) - 15;
+    energyData.realTimePower.active = energyData.liveUsage;
+    energyData.realTimePower.voltage = 220 + Math.floor(Math.random() * 10) - 5;
+    
+    res.json({ 
+      success: true, 
+      data: {
+        liveUsage: energyData.liveUsage,
+        realTimePower: energyData.realTimePower
+      }
+    });
+  });
+
   // Simulasi data yang berubah setiap 5 detik
   setInterval(() => {
     // Update live usage
