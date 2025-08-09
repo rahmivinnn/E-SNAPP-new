@@ -26,7 +26,7 @@ export default function SplashPage() {
   }, [setLocation]);
 
   return (
-    <div className="min-h-screen bg-white max-w-md mx-auto flex items-center justify-center">
+    <div className="min-h-screen bg-white w-full flex items-center justify-center">
       {/* Logo centered - menggunakan gambar asli */}
       <div className={`transform transition-all duration-1000 ${logoVisible ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`}>
         <img 

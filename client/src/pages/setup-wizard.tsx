@@ -751,7 +751,7 @@ export default function SetupWizard() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white to-primary/5 max-w-md mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-white to-primary/5 w-full">
       <div className={`transition-all duration-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`}>
         {currentStep === "device" && renderDeviceSetup()}
         {currentStep === "qr-scan" && renderQRScan()}

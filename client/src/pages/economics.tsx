@@ -12,7 +12,7 @@ export default function EconomicsPage() {
   const { billingData } = useEnergyData();
 
   return (
-    <div className="max-w-md mx-auto px-4 space-y-4 pb-20">
+    <div className="w-full px-4 space-y-4 pb-20">
       {/* Logo Section */}
       <div className="flex justify-center mb-4">
         <img 

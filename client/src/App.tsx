@@ -27,6 +27,7 @@ import TariffModal from "@/components/modals/tariff-modal";
 import NotFound from "@/pages/not-found";
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
+import { initializeCapacitor, mobileUtils } from "@/mobile/capacitor";
 
 
 
@@ -67,6 +68,11 @@ function App() {
   // Force splash screen on first load
   useEffect(() => {
     console.log('🚀 App loaded, current location:', location);
+    
+    // Initialize Capacitor for mobile
+    if (mobileUtils.isCapacitor()) {
+      initializeCapacitor();
+    }
     
     // Always show splash first
     if (location === '/' && showSplash) {

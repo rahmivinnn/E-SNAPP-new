@@ -131,7 +131,7 @@ export default function ProfileModal({ isOpen, onClose, onOpen }: ProfileModalPr
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-sm mx-4 max-h-[80vh] overflow-y-auto">
+      <DialogContent className="w-full mx-4 max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <User className="h-5 w-5" />

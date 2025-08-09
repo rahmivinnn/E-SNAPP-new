@@ -46,48 +46,48 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="h-screen bg-gradient-to-br from-green-50 to-emerald-100 w-full max-w-sm mx-auto flex flex-col overflow-hidden">
+    <div className="h-screen bg-gradient-to-br from-green-50 to-emerald-100 w-full flex flex-col overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 pt-8">
+      <div className="flex items-center justify-between p-2 pt-6">
         <Button
           variant="ghost"
           size="sm"
           onClick={() => step === 'email' ? setLocation('/login') : setStep('email')}
-          className="p-2 hover:bg-white/20"
+          className="p-1.5 hover:bg-white/20"
         >
-          <ArrowLeft className="h-5 w-5 text-gray-600" />
+          <ArrowLeft className="h-4 w-4 text-gray-600" />
         </Button>
         <div className="flex-1" />
       </div>
 
       {/* Logo */}
-      <div className="flex justify-center mb-8">
+      <div className="flex justify-center mb-6">
         <img 
           src={logoImage} 
           alt="e-snapp" 
-          className="h-12 w-auto object-contain"
+          className="h-10 w-auto object-contain"
         />
       </div>
 
       {/* Content */}
-      <div className="flex-1 px-6 pb-8">
+      <div className="flex-1 px-4 pb-6">
         {step === 'email' && (
           <>
-            <div className="text-center mb-8">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Mail className="h-8 w-8 text-green-600" />
+            <div className="text-center mb-6">
+              <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Mail className="h-7 w-7 text-green-600" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">
+              <h1 className="text-xl font-bold text-gray-900 mb-1">
                 Forgot Password?
               </h1>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-xs leading-tight">
                 Don't worry! Enter your email address and we'll send you a verification code to reset your password.
               </p>
             </div>
 
-            <form onSubmit={handleSendOTP} className="space-y-6">
+            <form onSubmit={handleSendOTP} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs font-medium text-gray-700 mb-1">
                   Email Address
                 </label>
                 <Input
@@ -95,7 +95,7 @@ export default function ForgotPasswordPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full h-12 border-gray-200 focus:border-green-500 focus:ring-green-500"
+                  className="w-full h-10 border-gray-200 focus:border-green-500 focus:ring-green-500 text-sm"
                   required
                 />
               </div>
@@ -103,11 +103,11 @@ export default function ForgotPasswordPage() {
               <Button
                 type="submit"
                 disabled={!email || isLoading}
-                className="w-full bg-green-600 hover:bg-green-700 text-white h-12 text-base font-medium transition-all duration-200 hover:scale-[1.02] rounded-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-green-600 hover:bg-green-700 text-white h-10 text-sm font-medium transition-all duration-200 hover:scale-[1.02] rounded-xl shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <div className="flex items-center justify-center">
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
                     Sending...
                   </div>
                 ) : (

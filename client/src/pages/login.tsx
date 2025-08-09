@@ -35,32 +35,32 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6">
+    <div className="min-h-screen bg-white flex flex-col items-center justify-center px-2">
       {/* Logo */}
-      <div className="mb-8">
+      <div className="mb-4">
         <img 
           src={logoImage} 
           alt="E-Snapp Logo" 
-          className="h-16 w-auto object-contain"
+          className="h-10 w-auto object-contain"
         />
       </div>
 
       {/* Login Form */}
-      <Card className="w-full max-w-sm shadow-lg">
-        <CardContent className="p-6">
-          <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold text-gray-800 mb-2">Welcome Back</h1>
-            <p className="text-gray-600 text-sm">Sign in to your account</p>
+      <Card className="w-full shadow-md">
+        <CardContent className="p-4">
+          <div className="text-center mb-4">
+            <h1 className="text-xl font-bold text-gray-800 mb-1">Welcome Back</h1>
+            <p className="text-gray-600 text-xs">Sign in to your account</p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleLogin} className="space-y-3">
             <div>
               <Input
                 type="email"
                 placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="transition-all duration-200 focus:scale-105"
+                className="transition-all duration-200 focus:scale-105 h-10 text-sm"
                 required
               />
             </div>
@@ -71,7 +71,7 @@ export default function LoginPage() {
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="pr-10 transition-all duration-200 focus:scale-105"
+                className="pr-10 transition-all duration-200 focus:scale-105 h-10 text-sm"
                 required
               />
               <button
@@ -79,20 +79,20 @@ export default function LoginPage() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               </button>
             </div>
 
             <Button 
               type="submit" 
-              className="w-full bg-teal-600 hover:bg-teal-700 text-white transition-all duration-200 transform hover:scale-105 active:scale-95"
+              className="w-full bg-teal-600 hover:bg-teal-700 text-white transition-all duration-200 transform hover:scale-105 active:scale-95 h-10 text-sm"
               disabled={isLoading}
             >
               {isLoading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
 
-          <div className="mt-6">
+          <div className="mt-4">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-gray-300"></div>

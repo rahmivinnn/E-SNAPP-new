@@ -114,7 +114,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 space-y-4 pb-20">
+    <div className="w-full px-4 space-y-4 pb-20">
       {/* Logo Section */}
       <div className={`flex justify-center mb-4 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
         <img 

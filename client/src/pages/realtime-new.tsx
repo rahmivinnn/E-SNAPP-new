@@ -78,7 +78,7 @@ export default function RealtimePage() {
   }, []);
 
   return (
-    <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
+    <div className="w-full bg-gray-50 min-h-screen">
       <Header />
       
       <div className="px-4 py-4 space-y-4 pb-20">

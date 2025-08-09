@@ -50,32 +50,32 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6 py-8">
+    <div className="min-h-screen bg-white flex flex-col items-center justify-center px-2 py-4">
       {/* Logo */}
-      <div className="mb-6">
+      <div className="mb-3">
         <img 
           src={logoImage} 
           alt="E-Snapp Logo" 
-          className="h-14 w-auto object-contain"
+          className="h-10 w-auto object-contain"
         />
       </div>
 
       {/* Signup Form */}
-      <Card className="w-full max-w-sm shadow-lg">
-        <CardContent className="p-6">
-          <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold text-gray-800 mb-2">Create Account</h1>
-            <p className="text-gray-600 text-sm">Join E-Snapp today</p>
+      <Card className="w-full shadow-md">
+        <CardContent className="p-4">
+          <div className="text-center mb-4">
+            <h1 className="text-xl font-bold text-gray-800 mb-1">Create Account</h1>
+            <p className="text-gray-600 text-xs">Join E-Snapp today</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3">
             <div>
               <Input
                 type="text"
                 placeholder="Full name"
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="transition-all duration-200 focus:scale-105"
+                className="transition-all duration-200 focus:scale-105 h-10 text-sm"
                 required
               />
             </div>
@@ -86,7 +86,7 @@ export default function SignupPage() {
                 placeholder="Email address"
                 value={formData.email}
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
-                className="transition-all duration-200 focus:scale-105"
+                className="transition-all duration-200 focus:scale-105 h-10 text-sm"
                 required
               />
             </div>
@@ -97,7 +97,7 @@ export default function SignupPage() {
                 placeholder="Password"
                 value={formData.password}
                 onChange={(e) => setFormData({...formData, password: e.target.value})}
-                className="pr-10 transition-all duration-200 focus:scale-105"
+                className="pr-10 transition-all duration-200 focus:scale-105 h-10 text-sm"
                 required
               />
               <button
@@ -105,7 +105,7 @@ export default function SignupPage() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               </button>
             </div>
 
@@ -115,7 +115,7 @@ export default function SignupPage() {
                 placeholder="Confirm password"
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
-                className="pr-10 transition-all duration-200 focus:scale-105"
+                className="pr-10 transition-all duration-200 focus:scale-105 h-10 text-sm"
                 required
               />
               <button
@@ -123,23 +123,23 @@ export default function SignupPage() {
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
               >
-                {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showConfirmPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               </button>
             </div>
 
-            <div className="flex items-start space-x-2 pt-2">
+            <div className="flex items-start space-x-2 pt-1">
               <button
                 type="button"
                 onClick={() => setAgreedToTerms(!agreedToTerms)}
-                className={`flex-shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center transition-all duration-200 ${
+                className={`flex-shrink-0 w-4 h-4 rounded border-2 flex items-center justify-center transition-all duration-200 ${
                   agreedToTerms 
                     ? 'bg-teal-600 border-teal-600 text-white' 
                     : 'border-gray-300 hover:border-teal-600'
                 }`}
               >
-                {agreedToTerms && <Check className="h-3 w-3" />}
+                {agreedToTerms && <Check className="h-2.5 w-2.5" />}
               </button>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-xs text-gray-600 leading-tight">
                 I agree to the{" "}
                 <button className="text-teal-600 hover:text-teal-700 underline">
                   Terms of Service
@@ -153,19 +153,19 @@ export default function SignupPage() {
 
             <Button 
               type="submit" 
-              className="w-full bg-teal-600 hover:bg-teal-700 text-white transition-all duration-200 transform hover:scale-105 active:scale-95"
+              className="w-full bg-teal-600 hover:bg-teal-700 text-white transition-all duration-200 transform hover:scale-105 active:scale-95 h-10 text-sm"
               disabled={isLoading}
             >
               {isLoading ? "Creating Account..." : "Sign Up"}
             </Button>
           </form>
 
-          <div className="mt-6">
+          <div className="mt-4">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-gray-300"></div>
               </div>
-              <div className="relative flex justify-center text-sm">
+              <div className="relative flex justify-center text-xs">
                 <span className="px-2 bg-white text-gray-500">Or continue with</span>
               </div>
             </div>

@@ -78,14 +78,14 @@ export default function HomePage() {
 
   if (isLoading) {
     return (
-      <div className="max-w-md mx-auto bg-gray-50 min-h-screen flex items-center justify-center">
+      <div className="w-full bg-gray-50 min-h-screen flex items-center justify-center">
         <div className="text-center">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
+    <div className="w-full bg-gray-50 min-h-screen">
       <Header />
       
       <div className="px-4 py-4 space-y-4 pb-20">
@@ -106,16 +106,16 @@ export default function HomePage() {
         </div>
 
         {/* Current Billing Cycle */}
-        <Card className="bg-gradient-to-br from-cyan-50 to-blue-50 shadow-sm">
+        <Card className="bg-gradient-to-br from-cyan-50 to-blue-50 shadow-sm animate-bounce-in animate-stagger-1 hover-lift micro-glow">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-5 h-5 text-teal-600">
+              <div className="w-5 h-5 text-teal-600 animate-spin-slow">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 4l1.41 1.41L11 7.83V20h-2V7.83L6.59 5.41L12 4z"/>
                   <path d="M19 12l-1.41-1.41L15.17 13H4v2h11.17l-2.41 2.41L19 12z"/>
                 </svg>
               </div>
-              <h3 className="font-semibold text-gray-700">Current Billing Cycle</h3>
+              <h3 className="font-semibold text-gray-700 animate-slide-right animate-stagger-1">Current Billing Cycle</h3>
             </div>
             <div className="space-y-3">
               <div className="flex justify-between items-center text-sm text-gray-600">
@@ -124,10 +124,10 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-3">
                 <div className="bg-teal-600 text-white px-3 py-2 rounded-lg text-center">
-                  <div className="text-lg font-bold">
+                  <div className="text-lg font-bold animate-number-count">
                     {Math.floor(homeData?.billingCycle.current || currentUsage)} kWh
                   </div>
-                  <div className="text-xs opacity-90">Current</div>
+                  <div className="text-xs opacity-90 animate-fade-in animate-stagger-1">Current</div>
                 </div>
                 <div className="flex-1">
                   <div className="w-full bg-gray-300 rounded-full h-3">
@@ -149,14 +149,14 @@ export default function HomePage() {
         </Card>
 
         {/* Home Performance */}
-        <Card className="bg-white shadow-sm">
+        <Card className="bg-gradient-to-br from-green-50 to-emerald-50 shadow-sm animate-rotate-in animate-stagger-2 hover-lift micro-bounce">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Home className="h-5 w-5 text-gray-600" />
-                <h3 className="font-semibold text-gray-700">Home Performance</h3>
+                <Home className="h-5 w-5 text-gray-600 animate-heartbeat" />
+                <h3 className="font-semibold text-gray-700 animate-jello">Home Performance</h3>
               </div>
-              <span className="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">
+              <span className="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium animate-flash">
                 + 15%
               </span>
             </div>
@@ -199,32 +199,32 @@ export default function HomePage() {
         </Card>
 
         {/* CO2 Emissions & Savings */}
-        <Card className="bg-teal-600 text-white shadow-sm">
+        <Card className="bg-teal-600 text-white shadow-sm animate-zoom-in animate-stagger-3 hover-lift micro-scale">
           <CardContent className="p-4">
             <h3 className="font-semibold mb-4 flex items-center gap-2">
-              <Leaf className="h-5 w-5" />
-              CO₂ Emissions & Savings
+              <Leaf className="h-5 w-5 animate-swing" />
+              <span className="animate-slide-right">CO₂ Emissions & Savings</span>
             </h3>
             <div className="flex justify-between">
-              <div className="text-center">
-                <p className="text-2xl font-bold">
+              <div className="text-center animate-wobble floating-element">
+                <p className="text-2xl font-bold animate-tada">
                   {homeData?.co2Data.emitted || 42.7} kg
                 </p>
-                <p className="text-sm opacity-90">CO₂ Emitted</p>
+                <p className="text-sm opacity-90 animate-slide-up animate-stagger-1">CO₂ Emitted</p>
               </div>
-              <div className="w-px bg-white opacity-30"></div>
-              <div className="text-center">
-                <p className="text-2xl font-bold">
+              <div className="w-px bg-white opacity-30 animate-rubber-band"></div>
+              <div className="text-center animate-wobble floating-element">
+                <p className="text-2xl font-bold animate-tada animate-stagger-1">
                   {homeData?.co2Data.avoided || 12.1} kg
                 </p>
-                <p className="text-sm opacity-90">CO₂ Avoided</p>
+                <p className="text-sm opacity-90 animate-slide-up animate-stagger-2">CO₂ Avoided</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
         {/* Energy Usage by Category */}
-        <Card className="bg-white shadow-sm">
+        <Card className="bg-white shadow-sm animate-card-slide animate-stagger-4 hover-lift">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-4">
               <span className="text-lg">⚡</span>
@@ -233,24 +233,24 @@ export default function HomePage() {
             
             <div className="flex items-center gap-4 mb-4">
               {/* Donut Chart */}
-              <div className="relative w-20 h-20">
+              <div className="relative w-20 h-20 animate-chart-grow">
                 <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
                   {/* Orange - Kitchen */}
                   <circle cx="50" cy="50" r="35" stroke="#FF6B35" strokeWidth="10" fill="none" 
-                    strokeDasharray="55 245" strokeDashoffset="0" />
+                    strokeDasharray="55 245" strokeDashoffset="0" className="animate-progress-fill" />
                   {/* Blue - Heating */}
                   <circle cx="50" cy="50" r="35" stroke="#4A90E2" strokeWidth="10" fill="none" 
-                    strokeDasharray="45 255" strokeDashoffset="-55" />
+                    strokeDasharray="45 255" strokeDashoffset="-55" className="animate-progress-fill animate-stagger-1" />
                   {/* Green - Lighting */}
                   <circle cx="50" cy="50" r="35" stroke="#7ED321" strokeWidth="10" fill="none" 
-                    strokeDasharray="30 270" strokeDashoffset="-100" />
+                    strokeDasharray="30 270" strokeDashoffset="-100" className="animate-progress-fill animate-stagger-2" />
                   {/* Gray - Other */}
                   <circle cx="50" cy="50" r="35" stroke="#9B9B9B" strokeWidth="10" fill="none" 
-                    strokeDasharray="20 280" strokeDashoffset="-130" />
+                    strokeDasharray="20 280" strokeDashoffset="-130" className="animate-progress-fill animate-stagger-3" />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <div className="text-sm font-bold">
+                    <div className="text-sm font-bold animate-number-count">
                       {homeData?.categoryUsage.total || 109}kWh
                     </div>
                   </div>
@@ -281,40 +281,40 @@ export default function HomePage() {
         </Card>
 
         {/* Device Performance Cards */}
-        <div className="grid grid-cols-2 gap-3 mb-6">
+        <div className="grid grid-cols-2 gap-3 mb-6 animate-slide-down animate-stagger-5">
           <Card 
-            className="bg-gradient-to-br from-green-500 to-green-600 text-white cursor-pointer hover:from-green-600 hover:to-green-700 transition-all duration-200 transform hover:scale-105 active:scale-95"
+            className="bg-gradient-to-br from-green-500 to-green-600 text-white cursor-pointer hover:from-green-600 hover:to-green-700 transition-all duration-200 transform hover:scale-105 active:scale-95 animate-flip animate-stagger-1 hover-lift micro-glow"
             onClick={() => toggleDevice.mutate("livingRoom")}
           >
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-sm font-semibold">Living Room</h3>
-                <MoreHorizontal className="h-4 w-4 hover:scale-110 transition-transform" />
+                <h3 className="text-sm font-semibold animate-jello">Living Room</h3>
+                <MoreHorizontal className="h-4 w-4 hover:scale-110 transition-transform animate-wiggle" />
               </div>
               <div className="flex items-center gap-2">
-                <Zap className={`h-4 w-4 ${(homeData?.devicePerformance?.livingRoom || 0) > 0 ? 'animate-pulse text-yellow-300' : ''}`} />
-                <span className="text-lg font-bold">{homeData?.devicePerformance?.livingRoom?.toFixed(1) || '2.1'}kW</span>
+                <Zap className={`h-4 w-4 ${(homeData?.devicePerformance?.livingRoom || 0) > 0 ? 'animate-pulse text-yellow-300' : ''} animate-heartbeat`} />
+                <span className="text-lg font-bold animate-tada">{homeData?.devicePerformance?.livingRoom?.toFixed(1) || '2.1'}kW</span>
               </div>
-              <p className="text-xs opacity-90 mt-1">
+              <p className="text-xs opacity-90 mt-1 animate-slide-up animate-stagger-2">
                 {(homeData?.devicePerformance?.livingRoom || 0) > 1.5 ? 'High' : (homeData?.devicePerformance?.livingRoom || 0) > 0 ? 'Normal' : 'Off'}
               </p>
             </CardContent>
           </Card>
 
           <Card 
-            className="bg-gradient-to-br from-blue-500 to-blue-600 text-white cursor-pointer hover:from-blue-600 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 active:scale-95"
+            className="bg-gradient-to-br from-blue-500 to-blue-600 text-white cursor-pointer hover:from-blue-600 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 active:scale-95 animate-flip animate-stagger-2 hover-lift micro-glow"
             onClick={() => toggleDevice.mutate("kitchen")}
           >
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-sm font-semibold">Kitchen</h3>
-                <MoreHorizontal className="h-4 w-4 hover:scale-110 transition-transform" />
+                <h3 className="text-sm font-semibold animate-jello animate-stagger-1">Kitchen</h3>
+                <MoreHorizontal className="h-4 w-4 hover:scale-110 transition-transform animate-wiggle animate-stagger-1" />
               </div>
               <div className="flex items-center gap-2">
-                <Zap className={`h-4 w-4 ${(homeData?.devicePerformance?.kitchen || 0) > 0 ? 'animate-pulse text-yellow-300' : ''}`} />
-                <span className="text-lg font-bold">{homeData?.devicePerformance?.kitchen?.toFixed(1) || '1.8'}kW</span>
+                <Zap className={`h-4 w-4 ${(homeData?.devicePerformance?.kitchen || 0) > 0 ? 'animate-pulse text-yellow-300' : ''} animate-heartbeat animate-stagger-1`} />
+                <span className="text-lg font-bold animate-tada animate-stagger-1">{homeData?.devicePerformance?.kitchen?.toFixed(1) || '1.8'}kW</span>
               </div>
-              <p className="text-xs opacity-90 mt-1">
+              <p className="text-xs opacity-90 mt-1 animate-slide-up animate-stagger-3">
                 {(homeData?.devicePerformance?.kitchen || 0) > 1.5 ? 'High' : (homeData?.devicePerformance?.kitchen || 0) > 0 ? 'Normal' : 'Off'}
               </p>
             </CardContent>
@@ -323,7 +323,7 @@ export default function HomePage() {
 
         {/* Smart Suggestions */}
         <Card 
-          className="bg-teal-100 shadow-sm cursor-pointer hover:bg-teal-200 transition-all duration-200 transform hover:scale-105 active:scale-95"
+          className="bg-teal-100 shadow-sm cursor-pointer hover:bg-teal-200 transition-all duration-200 transform hover:scale-105 active:scale-95 animate-rotate-in animate-stagger-6 hover-lift micro-scale"
           onClick={() => {
             // Apply smart suggestion with backend call
             fetch('/api/suggestions/apply', {
@@ -342,21 +342,21 @@ export default function HomePage() {
         >
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
-              <Lightbulb className="h-5 w-5 text-teal-600 animate-pulse" />
-              <h3 className="font-semibold text-gray-700">Smart Suggestions</h3>
+              <Lightbulb className="h-5 w-5 text-teal-600 animate-flash animate-icon-bounce" />
+              <h3 className="font-semibold text-gray-700 animate-swing">Smart Suggestions</h3>
             </div>
-            <p className="text-sm text-gray-700 mb-3">
+            <p className="text-sm text-gray-700 mb-3 animate-slide-up animate-stagger-1">
               Tip: "Try reducing dryer use during peak hours."
             </p>
             <div className="flex items-center gap-2">
               <Button 
                 variant="outline" 
                 size="sm"
-                className="bg-teal-600 text-white hover:bg-teal-700 border-teal-600 hover:border-teal-700 transition-all duration-200 active:scale-95"
+                className="bg-teal-600 text-white hover:bg-teal-700 border-teal-600 hover:border-teal-700 transition-all duration-200 active:scale-95 animate-wiggle animate-stagger-2"
               >
                 Apply Tip
               </Button>
-              <span className="text-xs text-gray-600">Save €12/month</span>
+              <span className="text-xs text-gray-600 animate-fade-in animate-stagger-3">Save €12/month</span>
             </div>
           </CardContent>
         </Card>

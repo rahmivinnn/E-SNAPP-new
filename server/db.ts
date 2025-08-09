@@ -1,15 +1,18 @@
-import { Pool, neonConfig } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-serverless';
-import ws from "ws";
+// Simple in-memory storage for development
 import * as schema from "@shared/schema";
 
-neonConfig.webSocketConstructor = ws;
+// Mock database for development
+const mockData = {
+  users: [],
+  energyData: [],
+  notifications: [],
+  settings: []
+};
 
-if (!process.env.DATABASE_URL) {
-  throw new Error(
-    "DATABASE_URL must be set. Did you forget to provision a database?",
-  );
-}
+// Simple mock database implementation
+export const db = {
+  select: () => ({ from: () => ({ where: () => mockData.energyData }) }),
+  insert: () => ({ values: (data: any) => { mockData.energyData.push(data); return data; } })
+};
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-export const db = drizzle({ client: pool, schema });
+export const pool = mockData;

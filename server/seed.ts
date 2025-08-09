@@ -1,9 +1,9 @@
-import { db } from "./db";
-import { users, energyData, billingData, notifications, userSettings } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { pool } from "./db";
 
 export async function seedDatabase() {
   try {
+    console.log("Seeding database with demo data...");
+    
     // Create demo user
     const demoUserId = "demo-user-1";
     const demoUser = {
@@ -14,18 +14,15 @@ export async function seedDatabase() {
       password: "demo123",
     };
     
-    // Check if user already exists
-    const existingUser = await db.select().from(users).where(eq(users.id, demoUserId)).limit(1);
-    
-    if (existingUser.length === 0) {
-      await db.insert(users).values(demoUser);
+    // Add to mock database
+    if (!pool.users.find((u: any) => u.id === demoUserId)) {
+      pool.users.push(demoUser);
       
       // Create energy data for the last 7 days
-      const energyDataPoints = [];
       for (let i = 0; i < 100; i++) {
-        energyDataPoints.push({
+        pool.energyData.push({
           userId: demoUserId,
-          timestamp: new Date(Date.now() - i * 60000), // Every minute for last 100 minutes
+          timestamp: new Date(Date.now() - i * 60000),
           activePower: (Math.random() * 100 + 200).toString(),
           reactivePower: (Math.random() * 50 + 200).toString(),
           voltage: (220 + Math.random() * 10).toString(),
@@ -34,22 +31,8 @@ export async function seedDatabase() {
         });
       }
       
-      await db.insert(energyData).values(energyDataPoints);
-      
-      // Create billing data
-      await db.insert(billingData).values({
-        userId: demoUserId,
-        period: "01 Jul - 31 Aug 2025",
-        currentBill: "57.00",
-        energyUsed: "129.5",
-        contract: "Bioraria (F1/F23)",
-        estimatedFinalBill: "89.00",
-        co2Emitted: "42.7",
-        co2Avoided: "12.1",
-      });
-      
-      // Create notifications
-      const notificationList = [
+      // Add notifications
+      pool.notifications.push(
         {
           userId: demoUserId,
           title: "Energy Usage Alert",
@@ -68,12 +51,10 @@ export async function seedDatabase() {
           message: "You could save €12/month by adjusting your thermostat by 2°C.",
           type: "success",
         }
-      ];
+      );
       
-      await db.insert(notifications).values(notificationList);
-      
-      // Create user settings
-      await db.insert(userSettings).values({
+      // Add user settings
+      pool.settings.push({
         userId: demoUserId,
         energyAlerts: true,
         billingReminders: true,

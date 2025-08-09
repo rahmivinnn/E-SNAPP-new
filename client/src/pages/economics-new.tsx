@@ -32,13 +32,13 @@ export default function EconomicsPage() {
 
   if (isLoading) {
     return (
-      <div className="max-w-md mx-auto bg-gray-50 min-h-screen flex items-center justify-center">
+      <div className="w-full bg-gray-50 min-h-screen flex items-center justify-center">
         <div className="text-center">Loading...</div>
       </div>
     );
   }
   return (
-    <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
+    <div className="w-full bg-gray-50 min-h-screen">
       <Header />
       
       <div className="px-4 py-4 space-y-4 pb-20">

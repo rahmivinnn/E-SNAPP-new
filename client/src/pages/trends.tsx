@@ -43,7 +43,7 @@ export default function TrendsPage() {
   const chartData = getChartData();
 
   return (
-    <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
+    <div className="w-full bg-gray-50 min-h-screen">
       <Header />
       
       <div className="px-2 space-y-2 pb-16">

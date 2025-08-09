@@ -13,7 +13,7 @@ export default function BottomNavigation() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-40 max-w-md mx-auto">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-40 w-full">
       <div className="flex justify-around items-center px-2 py-1">
         {navItems.map(({ path, icon: Icon, label }) => (
           <button

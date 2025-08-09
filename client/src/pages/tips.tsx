@@ -70,7 +70,7 @@ export default function TipsPage() {
     : tips;
 
   return (
-    <div className="max-w-md mx-auto px-2 space-y-3 pb-16 min-h-screen">
+    <div className="w-full px-2 space-y-3 pb-16 min-h-screen">
       {/* Header */}
       <div className="flex items-center justify-between py-3">
         <Link href="/">
